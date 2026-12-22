@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CivicFix DBMS — Complete Interactive Website</title>
+<style>
+  :root { --bg:#f1f5f9; --card:#fff; --navy:#0f294a; --green:#15803d; --green-soft:#dcfce7; --amber:#b45309; --blue:#1e40af; --blue-soft:#dbeafe; --red:#b91c1c; --border:#cbd5e1; --ink:#0f172a; --muted:#475569; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+  header { background: linear-gradient(135deg, #0f294a, #15803d); color: #fff; padding: 16px 26px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  header h1 { margin: 0; font-size: 20px; } header p { margin: 2px 0 0; font-size: 12.5px; opacity: 0.9; }
+  .badge { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  nav { background: #fff; border-bottom: 1px solid var(--border); padding: 0 22px; display: flex; gap: 4px; overflow-x: auto; position: sticky; top: 0; z-index: 30; }
+  nav button { background: none; border: none; border-bottom: 3px solid transparent; padding: 13px 15px; font-size: 13.5px; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; }
+  nav button.active { color: var(--navy); border-bottom-color: var(--green); }
+  main { max-width: 1420px; margin: 0 auto; padding: 20px 22px 48px; }
+  .panel { display: none; } .panel.active { display: block; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .stat { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; border-left: 5px solid var(--navy); }
+  .stat.pending { border-left-color: var(--amber); } .stat.prog { border-left-color: var(--blue); } .stat.res { border-left-color: var(--green); }
+  .stat .num { font-size: 26px; font-weight: 700; } .stat .lbl { font-size: 12px; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
+  .card h2 { margin: 0 0 12px; font-size: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
+  input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; font-family: inherit; }
+  textarea { min-height: 68px; }
+  button.btn { background: var(--navy); color: #fff; border: none; border-radius: 6px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  button.btn.green { background: var(--green); } button.danger { background: var(--red); color:#fff; border:none; border-radius:6px; padding: 4px 9px; font-size: 11.5px; cursor:pointer; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .filters input, .filters select { width: auto; min-width: 170px; }
+  .pill-btn { border: 1px solid var(--border); background: #fff; color: var(--ink); padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .pill-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { background: #f1f5f9; padding: 8px 10px; text-align: left; border-bottom: 2px solid var(--border); white-space: nowrap; }
+  td { padding: 7px 10px; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .pill { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .pill.Pending { background: #fef3c7; color: #92400e; } .pill.In { background: var(--blue-soft); color: var(--blue); } .pill.Resolved { background: var(--green-soft); color: #166534; }
+  .ra-box { background: #f0fdf4; border: 1px solid #86efac; border-left: 4px solid var(--green); border-radius: 8px; padding: 12px 14px; font-family: 'Cambria Math', 'Segoe UI Symbol', 'Consolas', monospace; font-size: 14px; line-height: 1.6; color: #052e16; white-space: pre-wrap; margin-bottom: 10px; }
+  pre.sql-box { background: #0f172a; color: #e2e8f0; padding: 11px 14px; border-radius: 8px; overflow-x: auto; font-size: 12px; line-height: 1.45; margin: 0 0 10px; }
+  .sym-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; }
+  .sym { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; }
+  .sym strong { font-size: 16px; color: var(--navy); margin-right: 6px; }
+  .svg-frame { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px; overflow-x: auto; }
+  .svg-frame img { width: 100%; min-width: 960px; height: auto; display: block; }
+  .log { background: #0f172a; color: #e2e8f0; font-family: Consolas, monospace; font-size: 12px; padding: 11px; border-radius: 8px; max-height: 150px; overflow-y: auto; line-height: 1.45; }
+  .ok { color: #86efac; } .err { color: #fca5a5; }
+  .q-id { background: var(--blue-soft); color: var(--navy); font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 6px; margin-right: 8px; }
+  .cnt-tag { font-size: 12px; background: var(--green-soft); color: var(--green); padding: 3px 9px; border-radius: 999px; font-weight: 700; }
+  .counts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .tip { font-size: 13px; color: var(--muted); background: #eff6ff; border-left: 4px solid var(--green); padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>CivicFix — Complete DBMS &amp; Relational Algebra Website</h1>
+    <p>ER Diagram &bull; Relational Diagram &bull; Relational Algebra &harr; Live SQL &bull; 9 Tables &bull; 3-Tier CRUD App (<code>Supabase PostgreSQL</code>)</p>
+  </div>
+  <div class="badge" id="badge">Connecting...</div>
+</header>
+
+<nav>
+  <button class="active" data-tab="app">Live App (CRUD)</button>
+  <button data-tab="ra">Relational Algebra (Live)</button>
+  <button data-tab="er">ER Diagram</button>
+  <button data-tab="rel">Relational Diagram</button>
+  <button data-tab="tables">Tables Explorer (9)</button>
+  <button data-tab="sql">SQL Console &amp; Log</button>
+</nav>
+
+<main>
+  <!-- TAB 1: LIVE CRUD APP -->
+  <section id="panel-app" class="panel active">
+    <div class="grid-4" id="stats"></div>
+
+    <div class="card">
+      <h2>Report a New Public Issue <span><code style="font-size:12px;">POST /api/complaints</code> (Transaction + Audit Trail)</span></h2>
+      <form id="report-form">
+        <div class="form-grid">
+          <div><label>Issue Title</label><input id="f-title" placeholder="e.g. Broken streetlight near park" required></div>
+          <div><label>Category</label><select id="f-cat" required></select></div>
+          <div><label>Ward</label><select id="f-ward" required></select></div>
+          <div><label>Reporting Citizen</label><select id="f-user" required></select></div>
+          <div><label>Location / Landmark</label><input id="f-loc" placeholder="Street address, landmark, ward" required></div>
+          <div><label>Estimated Cost (₹)</label><input id="f-cost" type="number" min="0" value="5000" required></div>
+        </div>
+        <div style="margin-top:10px;"><label>Issue Description (CHECK: minimum 20 characters)</label><textarea id="f-desc" placeholder="Describe the civic issue clearly (at least 20 characters)..." required></textarea></div>
+        <button type="submit" class="btn green" style="margin-top:10px;">Submit Complaint</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Admin Complaints Tracker <span><code style="font-size:12px;">GET / PATCH / DELETE /api/complaints</code></span></h2>
+      <div class="filters">
+        <input id="q-search" placeholder="Search code, title, citizen...">
+        <select id="q-cat"><option value="">All Categories</option></select>
+        <select id="q-status"><option value="">All Statuses</option><option>Pending</option><option>In Progress</option><option>Resolved</option></select>
+        <select id="q-admin"></select>
+      </div>
+      <div class="table-wrap" id="complaints-wrap"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: RELATIONAL ALGEBRA (LIVE) -->
+  <section id="panel-ra" class="panel">
+    <div class="tip">Every <strong>Relational Algebra</strong> expression below executes its equivalent SQL query <strong>live</strong> against <code>Supabase PostgreSQL</code>. When you add, update, or delete a complaint on the <em>Live App</em> tab, these outputs update immediately!</div>
+
+    <div class="card">
+      <h2>Relational Algebra Symbol Reference</h2>
+      <div class="sym-grid">
+        <div class="sym"><strong>σ</strong>Selection (WHERE)</div>
+        <div class="sym"><strong>π</strong>Projection (SELECT)</div>
+        <div class="sym"><strong>⋈</strong>Join (INNER JOIN)</div>
+        <div class="sym"><strong>⟕</strong>Left Outer Join</div>
+        <div class="sym"><strong>ρ</strong>Rename (Alias)</div>
+        <div class="sym"><strong>γ</strong>Group &amp; Aggregate</div>
+        <div class="sym"><strong>∪ / ∩</strong>Union / Intersection</div>
+        <div class="sym"><strong>−</strong>Set Difference (NOT IN/EXISTS)</div>
+        <div class="sym"><strong>×</strong>Cartesian Product</div>
+        <div class="sym"><strong>←</strong>Assignment (View / Temp)</div>
+      </div>
+    </div>
+
+    <div class="filters" id="ra-filters"></div>
+    <div id="ra-list"></div>
+  </section>
+
+  <!-- TAB 3: ER DIAGRAM -->
+  <section id="panel-er" class="panel">
+    <div class="tip"><strong>Chen-Notation ER Diagram</strong> (served from <code>/er_diagram.svg</code>). Double rectangle = weak entity (<code>STATUS_HISTORY</code>), double diamond = identifying relationship (<code>HAS_HISTORY</code>), double oval = multivalued attribute (<code>photo_path</code>), double line = total participation. <a href="/er_diagram.svg" target="_blank">Open standalone SVG &nearr;</a></div>
+    <div class="svg-frame"><img src="/er_diagram.svg" alt="CivicFix Chen-Notation ER Diagram"></div>
+  </section>
+
+  <!-- TAB 4: RELATIONAL DIAGRAM -->
+  <section id="panel-rel" class="panel">
+    <div class="tip"><strong>Relational Schema Diagram</strong> (served from <code>/relational_diagram.svg</code>). 9 normalized tables derived using the 7-step ER-to-Relational Mapping Algorithm. <a href="/relational_diagram.svg" target="_blank">Open standalone SVG &nearr;</a></div>
+    <div class="svg-frame"><img src="/relational_diagram.svg" alt="CivicFix Relational Schema Diagram"></div>
+  </section>
+
+  <!-- TAB 5: TABLES EXPLORER -->
+  <section id="panel-tables" class="panel">
+    <div class="card">
+      <h2>Live Database Tables (All 9 Tables)</h2>
+      <div class="counts" id="table-buttons"></div>
+      <div class="table-wrap" id="table-out"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: SQL CONSOLE & LOG -->
+  <section id="panel-sql" class="panel">
+    <div class="card">
+      <h2>Read-Only Live SQL Console (<code>POST /api/query</code>)</h2>
+      <textarea id="sql-in" style="font-family:Consolas,monospace;min-height:95px;">SELECT category_name, total_reports, resolved_reports, total_budget, avg_feedback_score
+FROM vw_category_resolution_dashboard
+ORDER BY total_reports DESC;</textarea>
+      <button id="run-sql" class="btn" style="margin-top:8px;">Execute SQL</button>
+      <div class="table-wrap" id="sql-out" style="margin-top:12px;"></div>
+    </div>
+    <div class="card"><h2>Live API &amp; SQL Activity Log</h2><div class="log" id="log"></div></div>
+  </section>
+</main>
+
+<script>
+const esc = (v) => v == null ? '<em>NULL</em>' : String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const mkTable = (cols, rows) => !rows.length ? '<p style="padding:10px;"><em>0 rows returned.</em></p>'
+  : `<table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${esc(r[c])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+function logMsg(m, p, s, d='') {
+  const el = document.getElementById('log');
+  el.innerHTML = `<div class="${s<400?'ok':'err'}">[${new Date().toLocaleTimeString()}] ${m} ${p} &rarr; HTTP ${s} ${esc(d)}</div>` + el.innerHTML;
+}
+async function api(m, p, b) {
+  const r = await fetch(p, { method:m, headers: b?{'Content-Type':'application/json'}:{}, body: b?JSON.stringify(b):undefined });
+  const d = await r.json(); logMsg(m, p, r.status, d.error || '');
+  if (!r.ok) throw new Error(d.error || 'Error');
+  return d;
+}
+
+// Tabs
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById('panel-' + b.dataset.tab).classList.add('active');
+  if (b.dataset.tab === 'ra') loadRA();
+});
+
+let raData = [], raCat = 'All';
+async function loadRA() {
+  raData = await api('GET', '/api/ra');
+  const cats = ['All', ...new Set(raData.map(x => x.category))];
+  document.getElementById('ra-filters').innerHTML = cats.map(c =>
+    `<button class="pill-btn ${c===raCat?'active':''}" data-rc="${esc(c)}">${esc(c)}</button>`
+  ).join('') + `<button class="btn" id="ra-refresh" style="margin-left:auto;">Refresh Live Results</button>`;
+  document.querySelectorAll('[data-rc]').forEach(btn => btn.onclick = () => { raCat = btn.dataset.rc; renderRA(); });
+  document.getElementById('ra-refresh').onclick = loadRA;
+  renderRA();
+}
+function renderRA() {
+  document.querySelectorAll('[data-rc]').forEach(b => b.classList.toggle('active', b.dataset.rc === raCat));
+  const list = raData.filter(x => raCat === 'All' || x.category === raCat);
+  document.getElementById('ra-list').innerHTML = list.map(x => `
+    <div class="card">
+      <h2><div><span class="q-id">${esc(x.id)}</span>${esc(x.title)}</div><span class="cnt-tag">${x.rowCount} rows (live)</span></h2>
+      <div class="ra-box">${esc(x.algebra)}</div>
+      <details><summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:#475569;margin-bottom:8px;">Show Equivalent SQL Query</summary><pre class="sql-box">${esc(x.sql)}</pre></details>
+      <div class="table-wrap">${mkTable(x.cols, x.rows)}</div>
+    </div>`).join('');
+}
+
+async function loadTable(name) {
+  const d = await api('GET', '/api/tables/' + name);
+  document.querySelectorAll('[data-tbl]').forEach(b => b.classList.toggle('active', b.dataset.tbl === name));
+  document.getElementById('table-out').innerHTML = mkTable(d.cols, d.rows);
+}
+
+async function loadMeta() {
+  const [health, meta] = await Promise.all([api('GET','/api/health'), api('GET','/api/meta')]);
+  document.getElementById('badge').textContent = `Connected: ${health.engine}`;
+  document.getElementById('f-cat').innerHTML = meta.categories.map(c=>`<option value="${c.category_id}">${esc(c.category_name)}</option>`).join('');
+  document.getElementById('q-cat').innerHTML = '<option value="">All Categories</option>' + meta.categories.map(c=>`<option value="${c.category_id}">${esc(c.category_name)}</option>`).join('');
+  document.getElementById('f-ward').innerHTML = meta.wards.map(w=>`<option value="${w.ward_id}">Ward ${w.ward_number} — ${esc(w.ward_name)}</option>`).join('');
+  document.getElementById('f-user').innerHTML = meta.citizens.map(u=>`<option value="${u.user_id}">${esc(u.full_name)}</option>`).join('');
+  document.getElementById('q-admin').innerHTML = meta.admins.map(a=>`<option value="${a.user_id}">Admin: ${esc(a.full_name)}</option>`).join('');
+  const names = Object.keys(health.tables);
+  document.getElementById('table-buttons').innerHTML = names.map(t =>
+    `<button class="pill-btn" data-tbl="${t}">${t} (${health.tables[t]})</button>`
+  ).join('');
+  document.querySelectorAll('[data-tbl]').forEach(b => b.onclick = () => loadTable(b.dataset.tbl));
+  loadTable(names[0]);
+}
+
+async function loadComplaints() {
+  const qs = new URLSearchParams({
+    status: document.getElementById('q-status').value,
+    category: document.getElementById('q-cat').value,
+    search: document.getElementById('q-search').value,
+  });
+  const [rows, all] = await Promise.all([api('GET', '/api/complaints?' + qs.toString()), api('GET', '/api/complaints')]);
+  document.getElementById('stats').innerHTML = `
+    <div class="stat"><div class="num">${all.length}</div><div class="lbl">Total Reports</div></div>
+    <div class="stat pending"><div class="num">${all.filter(x=>x.status==='Pending').length}</div><div class="lbl">Pending</div></div>
+    <div class="stat prog"><div class="num">${all.filter(x=>x.status==='In Progress').length}</div><div class="lbl">In Progress</div></div>
+    <div class="stat res"><div class="num">${all.filter(x=>x.status==='Resolved').length}</div><div class="lbl">Resolved</div></div>`;
+  document.getElementById('complaints-wrap').innerHTML = `<table>
+    <thead><tr><th>Code</th><th>Title</th><th>Category</th><th>Ward</th><th>Citizen</th><th>Cost (₹)</th><th>Status</th><th>Update</th><th>Delete</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr>
+      <td><strong>${esc(r.complaint_code)}</strong></td><td>${esc(r.title)}</td><td>${esc(r.category_name)}</td>
+      <td>W${r.ward_number} ${esc(r.ward_name)}</td><td>${esc(r.citizen_name)}</td><td>${r.estimated_cost}</td>
+      <td><span class="pill ${r.status.split(' ')[0]}">${esc(r.status)}</span></td>
+      <td><select data-id="${r.complaint_id}" class="st-sel" style="width:auto;padding:3px 6px;font-size:12px;">
+        ${['Pending','In Progress','Resolved'].map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}
+      </select></td>
+      <td><button class="danger" data-del="${r.complaint_id}">Delete</button></td>
+    </tr>`).join('')}</tbody></table>`;
+  document.querySelectorAll('.st-sel').forEach(sel => sel.onchange = async () => {
+    try { await api('PATCH', `/api/complaints/${sel.dataset.id}/status`, { status: sel.value, admin_id: document.getElementById('q-admin').value }); }
+    catch (e) { alert(e.message); }
+    loadComplaints();
+  });
+  document.querySelectorAll('[data-del]').forEach(btn => btn.onclick = async () => {
+    try { await api('DELETE', `/api/complaints/${btn.dataset.del}`); } catch (e) { alert(e.message); }
+    loadComplaints();
+  });
+}
+
+document.getElementById('report-form').onsubmit = async (e) => {
+  e.preventDefault();
+  try {
+    await api('POST', '/api/complaints', {
+      title: document.getElementById('f-title').value, category_id: document.getElementById('f-cat').value,
+      ward_id: document.getElementById('f-ward').value, user_id: document.getElementById('f-user').value,
+      location: document.getElementById('f-loc').value, estimated_cost: document.getElementById('f-cost').value,
+      description: document.getElementById('f-desc').value,
+    });
+    e.target.reset(); loadComplaints();
+  } catch (err) { alert(err.message); }
+};
+['q-search','q-cat','q-status'].forEach(id => document.getElementById(id).addEventListener('input', loadComplaints));
+document.getElementById('run-sql').onclick = async () => {
+  try {
+    const d = await api('POST', '/api/query', { sql: document.getElementById('sql-in').value });
+    document.getElementById('sql-out').innerHTML = mkTable(d.rows.length ? Object.keys(d.rows[0]) : [], d.rows);
+  } catch (e) { document.getElementById('sql-out').innerHTML = `<p style="padding:10px;color:#b91c1c;">${esc(e.message)}</p>`; }
+};
+loadMeta().then(loadComplaints).catch(e => { document.getElementById('badge').textContent='Error'; alert(e.message); });
+</script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1840 1160" width="1840" height="1160" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 26px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 14px; fill: #475569; }
+      .tbl-box { fill: #ffffff; stroke: #1e3a8a; stroke-width: 2; rx: 6; }
+      .tbl-head { fill: #1e3a8a; }
+      .tbl-head-weak { fill: #b45309; }
+      .tbl-head-rel { fill: #15803d; }
+      .tbl-head-mv { fill: #6d28d9; }
+      .tbl-title { font-size: 13.5px; font-weight: 700; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+      .col-row { fill: #ffffff; }
+      .col-row-alt { fill: #f8fafc; }
+      .col-name { font-size: 12px; fill: #0f172a; dominant-baseline: central; }
+      .col-pk { font-size: 12px; font-weight: 700; fill: #0f172a; dominant-baseline: central; text-decoration: underline; }
+      .col-type { font-size: 10.5px; fill: #64748b; text-anchor: end; dominant-baseline: central; }
+      .badge-pk { font-size: 9px; font-weight: 700; fill: #1e40af; }
+      .badge-fk { font-size: 9px; font-weight: 700; fill: #b91c1c; }
+      .badge-pkfk { font-size: 9px; font-weight: 700; fill: #7c2d12; }
+      .fk-line { fill: none; stroke: #475569; stroke-width: 1.9; stroke-linejoin: round; marker-end: url(#arrow); }
+      .fk-line-green { fill: none; stroke: #15803d; stroke-width: 1.9; stroke-linejoin: round; marker-end: url(#arrow-green); }
+      .fk-line-amber { fill: none; stroke: #d97706; stroke-width: 1.9; stroke-linejoin: round; marker-end: url(#arrow-amber); }
+      .fk-line-purple { fill: none; stroke: #7c3aed; stroke-width: 1.9; stroke-linejoin: round; marker-end: url(#arrow-purple); }
+      .legend-box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; }
+      .legend-text { font-size: 12px; fill: #334155; dominant-baseline: central; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/></marker>
+  </defs>
+
+  <rect width="1840" height="1160" fill="#ffffff"/>
+  <text x="920" y="36" class="title" text-anchor="middle">CivicFix — Relational Schema Diagram (9 Normalized Tables)</text>
+  <text x="920" y="60" class="subtitle" text-anchor="middle">Derived via 7-Step ER-to-Relational Mapping Algorithm • Arrows point from Foreign Key (FK) to referenced Primary Key (PK)</text>
+
+  <!-- ARROWS (behind boxes) -->
+  <!-- CATEGORY.default_department_id -> DEPARTMENT.department_id -->
+  <polyline points="860,224 1030,155" class="fk-line"/>
+  <!-- COMPLAINT.user_id -> USER_ACCOUNT.user_id -->
+  <polyline points="550,625 460,625 460,440 390,440" class="fk-line"/>
+  <!-- COMPLAINT.category_id -> CATEGORY.category_id -->
+  <polyline points="705,360 705,250" class="fk-line"/>
+  <!-- COMPLAINT.ward_id -> WARD.ward_id -->
+  <polyline points="705,716 705,830" class="fk-line"/>
+  <!-- COMPLAINT_PHOTO.complaint_id -> COMPLAINT.complaint_id -->
+  <polyline points="1030,388 860,388" class="fk-line-purple"/>
+  <!-- STATUS_HISTORY.complaint_id -> COMPLAINT.complaint_id -->
+  <polyline points="1450,415 1400,415 1400,565 860,565" class="fk-line-amber"/>
+  <!-- STATUS_HISTORY.changed_by -> USER_ACCOUNT.user_id -->
+  <polyline points="1450,530 1410,530 1410,1045 38,1045 38,440 80,440" class="fk-line-amber"/>
+  <!-- COMPLAINT_ASSIGNMENT.complaint_id -> COMPLAINT.complaint_id -->
+  <polyline points="1030,680 860,680" class="fk-line-green"/>
+  <!-- COMPLAINT_ASSIGNMENT.admin_id -> USER_ACCOUNT.user_id -->
+  <polyline points="1030,710 950,710 950,1022 235,1022 235,660" class="fk-line-green"/>
+  <!-- COMPLAINT_ASSIGNMENT.department_id -> DEPARTMENT.department_id -->
+  <polyline points="1350,740 1380,740 1380,155 1350,155" class="fk-line-green"/>
+  <!-- CITIZEN_FEEDBACK.user_id -> USER_ACCOUNT.user_id -->
+  <polyline points="235,760 235,660" class="fk-line-green"/>
+  <!-- CITIZEN_FEEDBACK.complaint_id -> COMPLAINT.complaint_id -->
+  <polyline points="390,825 495,825 495,650 550,650" class="fk-line-green"/>
+
+  <!-- 1. USER_ACCOUNT (80,395) w=310 h=265 -->
+  <g transform="translate(80,395)">
+    <rect width="310" height="265" class="tbl-box"/>
+    <path d="M0,6 a6,6 0 0,1 6,-6 h298 a6,6 0 0,1 6,6 v28 h-310 z" class="tbl-head"/>
+    <text x="155" y="17" class="tbl-title">USER_ACCOUNT</text>
+    <rect x="2" y="34" width="306" height="28" class="col-row"/><text x="12" y="48" class="badge-pk">PK</text><text x="44" y="48" class="col-pk">user_id</text><text x="298" y="48" class="col-type">INT</text>
+    <rect x="2" y="62" width="306" height="28" class="col-row-alt"/><text x="44" y="76" class="col-name">full_name</text><text x="298" y="76" class="col-type">VARCHAR(100)</text>
+    <rect x="2" y="90" width="306" height="28" class="col-row"/><text x="44" y="104" class="col-name">email (UQ)</text><text x="298" y="104" class="col-type">VARCHAR(120)</text>
+    <rect x="2" y="118" width="306" height="28" class="col-row-alt"/><text x="44" y="132" class="col-name">mobile (UQ, 10d)</text><text x="298" y="132" class="col-type">VARCHAR(10)</text>
+    <rect x="2" y="146" width="306" height="28" class="col-row"/><text x="44" y="160" class="col-name">password_hash</text><text x="298" y="160" class="col-type">VARCHAR(128)</text>
+    <rect x="2" y="174" width="306" height="28" class="col-row-alt"/><text x="44" y="188" class="col-name">role (citizen|admin)</text><text x="298" y="188" class="col-type">VARCHAR(15)</text>
+    <rect x="2" y="202" width="306" height="28" class="col-row"/><text x="44" y="216" class="col-name">preferred_lang (en|kn|hi)</text><text x="298" y="216" class="col-type">VARCHAR(5)</text>
+    <rect x="2" y="230" width="306" height="28" class="col-row-alt"/><text x="44" y="244" class="col-name">created_at</text><text x="298" y="244" class="col-type">DATE</text>
+  </g>
+
+  <!-- 2. CATEGORY (550,105) w=310 h=145 -->
+  <g transform="translate(550,105)">
+    <rect width="310" height="145" class="tbl-box"/>
+    <path d="M0,6 a6,6 0 0,1 6,-6 h298 a6,6 0 0,1 6,6 v28 h-310 z" class="tbl-head"/>
+    <text x="155" y="17" class="tbl-title">CATEGORY</text>
+    <rect x="2" y="34" width="306" height="27" class="col-row"/><text x="12" y="47" class="badge-pk">PK</text><text x="44" y="47" class="col-pk">category_id</text><text x="298" y="47" class="col-type">INT</text>
+    <rect x="2" y="61" width="306" height="27" class="col-row-alt"/><text x="44" y="74" class="col-name">category_name (UQ)</text><text x="298" y="74" class="col-type">VARCHAR(80)</text>
+    <rect x="2" y="88" width="306" height="27" class="col-row"/><text x="44" y="101" class="col-name">description</text><text x="298" y="101" class="col-type">VARCHAR(200)</text>
+    <rect x="2" y="115" width="306" height="27" class="col-row-alt"/><text x="12" y="128" class="badge-fk">FK</text><text x="44" y="128" class="col-name">default_department_id</text><text x="298" y="128" class="col-type">INT</text>
+  </g>
+
+  <!-- 3. DEPARTMENT (1030,105) w=320 h=145 -->
+  <g transform="translate(1030,105)">
+    <rect width="320" height="145" class="tbl-box"/>
+    <path d="M0,6 a6,6 0 0,1 6,-6 h308 a6,6 0 0,1 6,6 v28 h-320 z" class="tbl-head"/>
+    <text x="160" y="17" class="tbl-title">DEPARTMENT</text>
+    <rect x="2" y="34" width="316" height="27" class="col-row"/><text x="12" y="47" class="badge-pk">PK</text><text x="44" y="47" class="col-pk">department_id</text><text x="308" y="47" class="col-type">INT</text>
+    <rect x="2" y="61" width="316" height="27" class="col-row-alt"/><text x="44" y="74" class="col-name">department_name (UQ)</text><text x="308" y="74" class="col-type">VARCHAR(100)</text>
+    <rect x="2" y="88" width="316" height="27" class="col-row"/><text x="44" y="101" class="col-name">contact_email (UQ)</text><text x="308" y="101" class="col-type">VARCHAR(120)</text>
+    <rect x="2" y="115" width="316" height="27" class="col-row-alt"/><text x="44" y="128" class="col-name">office_location</text><text x="308" y="128" class="col-type">VARCHAR(150)</text>
+  </g>
+
+  <!-- 4. COMPLAINT (550,360) w=310 h=356 -->
+  <g transform="translate(550,360)">
+    <rect width="310" height="356" class="tbl-box"/>
+    <path d="M0,6 a6,6 0 0,1 6,-6 h298 a6,6 0 0,1 6,6 v28 h-310 z" class="tbl-head"/>
+    <text x="155" y="17" class="tbl-title">COMPLAINT</text>
+    <rect x="2" y="34" width="306" height="26" class="col-row"/><text x="12" y="47" class="badge-pk">PK</text><text x="44" y="47" class="col-pk">complaint_id</text><text x="298" y="47" class="col-type">INT</text>
+    <rect x="2" y="60" width="306" height="26" class="col-row-alt"/><text x="44" y="73" class="col-name">complaint_code (UQ)</text><text x="298" y="73" class="col-type">VARCHAR(12)</text>
+    <rect x="2" y="86" width="306" height="26" class="col-row"/><text x="44" y="99" class="col-name">title</text><text x="298" y="99" class="col-type">VARCHAR(120)</text>
+    <rect x="2" y="112" width="306" height="26" class="col-row-alt"/><text x="44" y="125" class="col-name">description (&gt;=20 chars)</text><text x="298" y="125" class="col-type">TEXT</text>
+    <rect x="2" y="138" width="306" height="26" class="col-row"/><text x="44" y="151" class="col-name">location</text><text x="298" y="151" class="col-type">VARCHAR(200)</text>
+    <rect x="2" y="164" width="306" height="26" class="col-row-alt"/><text x="44" y="177" class="col-name">status</text><text x="298" y="177" class="col-type">VARCHAR(20)</text>
+    <rect x="2" y="190" width="306" height="26" class="col-row"/><text x="44" y="203" class="col-name">estimated_cost (&gt;=0)</text><text x="298" y="203" class="col-type">DECIMAL(10,2)</text>
+    <rect x="2" y="216" width="306" height="26" class="col-row-alt"/><text x="44" y="229" class="col-name">created_at</text><text x="298" y="229" class="col-type">DATE</text>
+    <rect x="2" y="242" width="306" height="26" class="col-row"/><text x="44" y="255" class="col-name">resolved_at (NULL ok)</text><text x="298" y="255" class="col-type">DATE</text>
+    <rect x="2" y="268" width="306" height="26" class="col-row-alt"/><text x="12" y="281" class="badge-fk">FK</text><text x="44" y="281" class="col-name">user_id</text><text x="298" y="281" class="col-type">INT</text>
+    <rect x="2" y="294" width="306" height="26" class="col-row"/><text x="12" y="307" class="badge-fk">FK</text><text x="44" y="307" class="col-name">category_id</text><text x="298" y="307" class="col-type">INT</text>
+    <rect x="2" y="320" width="306" height="26" class="col-row-alt"/><text x="12" y="333" class="badge-fk">FK</text><text x="44" y="333" class="col-name">ward_id</text><text x="298" y="333" class="col-type">INT</text>
+  </g>
+
+  <!-- 5. COMPLAINT_PHOTO (1030,340) w=320 h=175 (Multivalued) -->
+  <g transform="translate(1030,340)">
+    <rect width="320" height="175" class="tbl-box" stroke="#6d28d9"/>
+    <path d="M0,6 a6,6 0 0,1 6,-6 h308 a6,6 0 0,1 6,6 v28 h-320 z" class="tbl-head-mv"/>
+    <text x="160" y="17" class="tbl-title">COMPLAINT_PHOTO (Multivalued)</text>
+    <rect x="2" y="34" width="316" height="27" class="col-row"/><text x="10" y="47" class="badge-pkfk">PK,FK</text><text x="54" y="47" class="col-pk">complaint_id</text><text x="308" y="47" class="col-type">INT</text>
+    <rect x="2" y="61" width="316" height="27" class="col-row-alt"/><text x="10" y="74" class="badge-pk">PK</text><text x="54" y="74" class="col-pk">photo_path</text><text x="308" y="74" class="col-type">VARCHAR(200)</text>
+    <rect x="2" y="88" width="316" height="27" class="col-row"/><text x="54" y="101" class="col-name">file_format (jpg|jpeg|png)</text><text x="308" y="101" class="col-type">VARCHAR(10)</text>
+    <rect x="2" y="115" width="316" height="27" class="col-row-alt"/><text x="54" y="128" class="col-name">size_kb (&lt;= 5120)</text><text x="308" y="128" class="col-type">INT</text>
+    <rect x="2" y="142" width="316" height="27" class="col-row"/><text x="54" y="155" class="col-name">uploaded_at</text><text x="308" y="155" class="col-type">DATE</text>
+  </g>
+
+  <!-- 6. STATUS_HISTORY (1450,360) w=320 h=230 (Weak Entity) -->
+  <g transform="translate(1450,360)">
+    <rect width="320" height="230" class="tbl-box" stroke="#b45309"/>
+    <path d="M0,6 a6,6 0 0,1 6,-6 h308 a6,6 0 0,1 6,6 v28 h-320 z" class="tbl-head-weak"/>
+    <text x="160" y="17" class="tbl-title">STATUS_HISTORY (Weak Entity)</text>
+    <rect x="2" y="34" width="316" height="27" class="col-row"/><text x="10" y="47" class="badge-pkfk">PK,FK</text><text x="54" y="47" class="col-pk">complaint_id</text><text x="308" y="47" class="col-type">INT</text>
+    <rect x="2" y="61" width="316" height="27" class="col-row-alt"/><text x="10" y="74" class="badge-pk">PK</text><text x="54" y="74" class="col-pk">seq_no</text><text x="308" y="74" class="col-type">INT</text>
+    <rect x="2" y="88" width="316" height="27" class="col-row"/><text x="54" y="101" class="col-name">old_status (NULL ok)</text><text x="308" y="101" class="col-type">VARCHAR(20)</text>
+    <rect x="2" y="115" width="316" height="27" class="col-row-alt"/><text x="54" y="128" class="col-name">new_status</text><text x="308" y="128" class="col-type">VARCHAR(20)</text>
+    <rect x="2" y="142" width="316" height="27" class="col-row"/><text x="10" y="155" class="badge-fk">FK</text><text x="54" y="155" class="col-name">changed_by</text><text x="308" y="155" class="col-type">INT</text>
+    <rect x="2" y="169" width="316" height="27" class="col-row-alt"/><text x="54" y="182" class="col-name">changed_at</text><text x="308" y="182" class="col-type">DATE</text>
+    <rect x="2" y="196" width="316" height="27" class="col-row"/><text x="54" y="209" class="col-name">note</text><text x="308" y="209" class="col-type">VARCHAR(200)</text>
+  </g>
+
+  <!-- 7. COMPLAINT_ASSIGNMENT (1030,630) w=320 h=175 (Ternary) -->
+  <g transform="translate(1030,630)">
+    <rect width="320" height="175" class="tbl-box" stroke="#15803d"/>
+    <path d="M0,6 a6,6 0 0,1 6,-6 h308 a6,6 0 0,1 6,6 v28 h-320 z" class="tbl-head-rel"/>
+    <text x="160" y="17" class="tbl-title">COMPLAINT_ASSIGNMENT (Ternary)</text>
+    <rect x="2" y="34" width="316" height="27" class="col-row"/><text x="10" y="47" class="badge-pkfk">PK,FK</text><text x="54" y="47" class="col-pk">complaint_id</text><text x="308" y="47" class="col-type">INT</text>
+    <rect x="2" y="61" width="316" height="27" class="col-row-alt"/><text x="10" y="74" class="badge-pkfk">PK,FK</text><text x="54" y="74" class="col-pk">admin_id</text><text x="308" y="74" class="col-type">INT</text>
+    <rect x="2" y="88" width="316" height="27" class="col-row"/><text x="10" y="101" class="badge-fk">FK</text><text x="54" y="101" class="col-name">department_id</text><text x="308" y="101" class="col-type">INT</text>
+    <rect x="2" y="115" width="316" height="27" class="col-row-alt"/><text x="54" y="128" class="col-name">assigned_date</text><text x="308" y="128" class="col-type">DATE</text>
+    <rect x="2" y="142" width="316" height="27" class="col-row"/><text x="54" y="155" class="col-name">remarks</text><text x="308" y="155" class="col-type">VARCHAR(200)</text>
+  </g>
+
+  <!-- 8. WARD (550,830) w=310 h=172 -->
+  <g transform="translate(550,830)">
+    <rect width="310" height="172" class="tbl-box"/>
+    <path d="M0,6 a6,6 0 0,1 6,-6 h298 a6,6 0 0,1 6,6 v28 h-310 z" class="tbl-head"/>
+    <text x="155" y="17" class="tbl-title">WARD</text>
+    <rect x="2" y="34" width="306" height="27" class="col-row"/><text x="12" y="47" class="badge-pk">PK</text><text x="44" y="47" class="col-pk">ward_id</text><text x="298" y="47" class="col-type">INT</text>
+    <rect x="2" y="61" width="306" height="27" class="col-row-alt"/><text x="44" y="74" class="col-name">ward_number (UQ)</text><text x="298" y="74" class="col-type">INT</text>
+    <rect x="2" y="88" width="306" height="27" class="col-row"/><text x="44" y="101" class="col-name">ward_name</text><text x="298" y="101" class="col-type">VARCHAR(80)</text>
+    <rect x="2" y="115" width="306" height="27" class="col-row-alt"/><text x="44" y="128" class="col-name">zone_name</text><text x="298" y="128" class="col-type">VARCHAR(60)</text>
+    <rect x="2" y="142" width="306" height="27" class="col-row"/><text x="44" y="155" class="col-name">city</text><text x="298" y="155" class="col-type">VARCHAR(60)</text>
+  </g>
+
+  <!-- 9. CITIZEN_FEEDBACK (80,760) w=310 h=172 (M:N) -->
+  <g transform="translate(80,760)">
+    <rect width="310" height="172" class="tbl-box" stroke="#15803d"/>
+    <path d="M0,6 a6,6 0 0,1 6,-6 h298 a6,6 0 0,1 6,6 v28 h-310 z" class="tbl-head-rel"/>
+    <text x="155" y="17" class="tbl-title">CITIZEN_FEEDBACK (M:N)</text>
+    <rect x="2" y="34" width="306" height="27" class="col-row"/><text x="10" y="47" class="badge-pkfk">PK,FK</text><text x="54" y="47" class="col-pk">user_id</text><text x="298" y="47" class="col-type">INT</text>
+    <rect x="2" y="61" width="306" height="27" class="col-row-alt"/><text x="10" y="74" class="badge-pkfk">PK,FK</text><text x="54" y="74" class="col-pk">complaint_id</text><text x="298" y="74" class="col-type">INT</text>
+    <rect x="2" y="88" width="306" height="27" class="col-row"/><text x="54" y="101" class="col-name">score (1–5)</text><text x="298" y="101" class="col-type">INT</text>
+    <rect x="2" y="115" width="306" height="27" class="col-row-alt"/><text x="54" y="128" class="col-name">feedback_comment</text><text x="298" y="128" class="col-type">VARCHAR(250)</text>
+    <rect x="2" y="142" width="306" height="27" class="col-row"/><text x="54" y="155" class="col-name">submitted_at</text><text x="298" y="155" class="col-type">DATE</text>
+  </g>
+
+  <!-- LEGEND -->
+  <rect x="80" y="1096" width="1690" height="48" class="legend-box"/>
+  <rect x="110" y="1110" width="24" height="20" rx="3" fill="#1e3a8a"/><text x="144" y="1120" class="legend-text">Strong Entity Table</text>
+  <rect x="330" y="1110" width="24" height="20" rx="3" fill="#b45309"/><text x="364" y="1120" class="legend-text">Weak Entity Table</text>
+  <rect x="540" y="1110" width="24" height="20" rx="3" fill="#15803d"/><text x="574" y="1120" class="legend-text">M:N / Ternary Relationship Table</text>
+  <rect x="850" y="1110" width="24" height="20" rx="3" fill="#6d28d9"/><text x="884" y="1120" class="legend-text">Multivalued Attribute Table</text>
+  <text x="1120" y="1120" class="legend-text"><tspan font-weight="700" fill="#1e40af">PK</tspan> = Primary Key (underlined) • <tspan font-weight="700" fill="#b91c1c">FK</tspan> = Foreign Key • <tspan font-weight="700" fill="#64748b">UQ</tspan> = Unique</text>
+</svg>

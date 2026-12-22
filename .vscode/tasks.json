@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start CivicFix Server",
+      "type": "shell",
+      "command": "node server.js",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Initialize SQLite DB",
+      "type": "shell",
+      "command": "node db/init.js",
+      "problemMatcher": []
+    }
+  ]
+}
